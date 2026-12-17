@@ -1,0 +1,273 @@
+@font-face{font-family:Forma Editorial;src:url(editorial.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Forma Sport;src:url(sport.woff) format("woff");font-weight:700;font-display:swap}
+.demo-strip{border-bottom:1px solid var(--line);background:var(--card)}
+.demo-strip .wrap{display:flex;align-items:center;gap:clamp(10px,2.1vw,30px);flex-wrap:wrap}
+.demo-strip a{font-size:.875rem;display:inline-flex;align-items:center;min-height:44px;padding-inline:4px;color:var(--sub);border-bottom:2px solid transparent;text-decoration:none}
+.demo-strip a[aria-current=page]{color:var(--ink);border-color:var(--accent);font-weight:750}
+.demo-strip .all-demos{margin-left:auto}
+.concept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.concept-grid article{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:.7rem;overflow:hidden}
+.concept-grid a{display:block;color:inherit;text-decoration:none}
+.concept-grid a:focus-visible{outline-offset:-3px}
+.concept-grid img{display:block;width:100%;height:auto;aspect-ratio:1.55;object-fit:cover}
+.concept-grid article div{padding:18px}
+.concept-grid article p,.concept-disclaimer{color:var(--sub);margin-top:5px}
+.concept-disclaimer{margin-top:15px}
+.niche img{display:block;width:100%;height:auto;object-fit:cover}
+.niche figure{margin:0;min-width:0}
+.niche-brand{display:flex;align-items:center;gap:clamp(14px,4vw,39px);justify-content:flex-start;min-height:74px;padding-block:12px}
+.niche-brand a:last-child{margin-left:auto}
+.niche-brand a{text-decoration:none}
+.niche-brand .brand-word{font-size:clamp(1.65rem,4vw,2.45rem);line-height:1;font-family:Forma Editorial,Georgia,serif;color:var(--ink)}
+.niche .button{border-radius:0;padding-inline:23px}
+.niche .button:hover{background:var(--accent-hover)}
+.niche :focus-visible{outline-offset:3px}
+.niche h1,.niche h2{max-width:none;line-height:1.02}
+.niche h1{font-size:clamp(3.2rem,7.6vw,7.3rem)}
+.niche h2{font-size:clamp(2.35rem,5.2vw,4.6rem)}
+.bistro{color-scheme:light;--bg:#faf4e5;--card:#f1e7d3;--line:#c8b7a2;--ink:#341c1a;--sub:#665347;--accent:#932d26;--accent-ink:#fff7e9;--accent-hover:#751d18}
+.bistro h1,.bistro h2{font-family:Forma Editorial,Georgia,serif;font-weight:400;letter-spacing:-.055em}
+.bistro .brand-word span{color:var(--accent)}
+.bistro-hero{display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;gap:clamp(24px,5vw,75px);padding-block:42px 62px}
+.bistro-hero figure{overflow:hidden;border-radius:49% 49% .35rem .35rem / 37% 37% .35rem .35rem}
+.bistro-hero img{aspect-ratio:1.12;object-position:49% 54%}
+.bistro-menu{background:var(--card);border-top:1px solid var(--line);padding-block:clamp(38px,7vw,85px)}
+.bistro-menu-grid{display:grid;grid-template-columns:1.26fr .74fr;gap:clamp(20px,7vw,80px);align-items:center}
+.bistro-side{border-top:1px solid var(--line);padding-top:12px}
+.bistro-side img{aspect-ratio:.86;object-position:center}
+.bistro-side figcaption{font-size:.86rem;color:var(--sub);margin-top:9px}
+.menu-filters{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+.menu-filters button{min-height:44px;padding:5px 13px;border:1px solid var(--line);border-radius:45px;background:transparent;color:var(--ink);cursor:pointer}
+.menu-filters button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.dish-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.dish-list li:not([hidden]){display:grid;grid-template-columns:1fr auto;gap:14px;padding-block:14px;border-bottom:1px solid var(--line)}
+.dish-list p{color:var(--sub)}
+.dish-list strong{color:var(--accent)}
+.bistro-hero img,.bistro-side.in-frame img{animation:menu-photo 1.4s cubic-bezier(.17,.72,.24,1) backwards}
+.bistro-intro :is(.label,h1,.lead){animation:menu-ink 1.13s .17s ease-out backwards}
+.bistro-intro .lead{animation-delay:.28s}
+@keyframes menu-photo{from{clip-path:inset(0 100% 0 0);opacity:.2;transform:translateX(-22px)}to{clip-path:inset(0);opacity:1;transform:none}}
+@keyframes menu-ink{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+.hotel{color-scheme:light;--bg:#f4f3ec;--card:#e5e9dd;--line:#adb7a8;--ink:#182d25;--sub:#4c6056;--accent:#2f5b48;--accent-ink:#f7fbef;--accent-hover:#214132}
+.hotel h1,.hotel h2,.hotel h3{font-family:Forma Editorial,Georgia,serif;font-weight:400;letter-spacing:-.04em}
+.hotel h3{font-size:clamp(1.6rem,3vw,2.45rem);line-height:1.09}
+.hotel-hero{display:grid;position:relative;isolation:isolate;min-height:clamp(430px,54vw,674px);align-items:end;overflow:hidden;background:#1a2821}
+.hotel-hero>img{position:absolute;inset:0;height:100%;z-index:-2;object-position:50% 49%;animation:hotel-lens 2s cubic-bezier(.2,.72,.25,1) backwards}
+.hotel-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(13deg,#081b14e8 0%,#102117a6 28%,transparent 69%);pointer-events:none}
+.hotel-intro{padding-block:44px;color:#fffbee}
+.hotel-intro :is(.label,h1 span){color:#e8f4cd}
+.hotel-intro h1{animation:hotel-type 1.3s .15s ease-out backwards}
+.hotel-intro .button{margin-top:18px}
+.room-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(16px,4vw,48px);margin-top:28px;align-items:start}
+.room-grid article{background:var(--card);min-width:0}
+.room-grid article:nth-child(2){margin-top:48px}
+.room-grid img{aspect-ratio:1.48}
+.room-grid article>div{padding:19px 22px}
+.room-grid a{display:inline-flex;align-items:center;min-height:44px;color:#214836;text-underline-offset:4px}
+.room-spec{font-size:.88rem;color:var(--sub);margin-bottom:5px}
+.hotel-stay{background:var(--card)}
+.hotel-stay form{display:grid;grid-template-columns:1fr 1fr 1.22fr auto;gap:12px;align-items:end;margin:18px 0}
+.hotel-stay label{display:grid;gap:4px;min-width:0;font-weight:690}
+.hotel-stay :is(input,select){min-height:48px;min-width:0;width:100%;padding:6px 9px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink)}
+.hotel-stay output:not(:empty){display:block;font-weight:750;border-left:3px solid var(--accent);padding:9px 14px;margin-bottom:12px}
+.hotel .in-frame{animation:hotel-type 1.4s cubic-bezier(.18,.73,.29,1) backwards}
+.hotel .in-frame:nth-child(2){animation-delay:.16s}
+@keyframes hotel-lens{from{opacity:.55;transform:scale(1.12);filter:brightness(.7)}to{opacity:1;transform:none;filter:none}}
+@keyframes hotel-type{from{opacity:.15;transform:translateY(25px)}to{opacity:1;transform:none}}
+/* Detailing remains a separate demo; its warm and sport compositions are now independently designed. */
+[data-theme=light] .detail h1,[data-theme=light] .detail h2,[data-theme=light] .detail .logo{font-family:Forma Editorial,Georgia,serif;font-weight:400}
+[data-theme=light] .detail .hero{grid-template-columns:.83fr 1.17fr;gap:clamp(24px,5vw,74px)}
+[data-theme=light] .detail .hero .visual{order:-1;border-radius:45% 45% .35rem .35rem / 34% 34% .35rem .35rem}
+[data-theme=light] .detail .hero .visual img{aspect-ratio:1.02}
+[data-theme=light] .detail #pakiety .cards{display:block;border-top:1px solid var(--line)}
+[data-theme=light] .detail #pakiety .card{display:grid;grid-template-columns:1fr 1.12fr auto;column-gap:20px;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:17px 0;transform:none}
+[data-theme=light] .detail #pakiety .card .service-label{grid-column:1/-1;margin-bottom:0}
+[data-theme=light] .detail #pakiety .card strong{margin:0}
+[data-theme=light] .detail #pakiety .card a{grid-column:3;height:max-content;justify-self:start}
+[data-theme=light] .detail #wycena .panel{grid-template-columns:.8fr 1.2fr}
+[data-theme=sport] .detail h1,[data-theme=sport] .detail h2,[data-theme=sport] .detail h3,[data-theme=sport] .detail .logo{font-family:Forma Sport,Impact,sans-serif;font-weight:700;letter-spacing:-.02em}
+[data-theme=sport] .detail h1{font-size:clamp(3rem,9vw,8.1rem);line-height:.83}
+[data-theme=sport] .detail .hero{grid-template-columns:1fr 1.12fr;gap:0;align-items:stretch}
+[data-theme=sport] .detail .hero>.intro-copy{grid-column:1;grid-row:1;display:grid;align-content:center;justify-items:start;min-width:0;padding:clamp(16px,4vw,45px);order:0}
+[data-theme=sport] .detail .hero>.visual{grid-column:2;grid-row:1;height:auto;min-height:386px;order:0}
+[data-theme=sport] .detail .hero .visual img{position:absolute;inset:0;object-position:66% 55%}
+[data-theme=sport] .detail .detail-rail{background:#ff8a5e}
+[data-theme=sport] .detail .detail-rail span{color:#21130b}
+[data-theme=sport] .detail #wycena .panel{grid-template-columns:1fr}
+[data-theme=sport] .detail #wycena .form{grid-template-columns:repeat(2,minmax(0,1fr)) auto;align-items:end}
+[data-theme=sport] .detail #wycena .form :is(output,small,noscript){grid-column:1/-1}
+@media(max-width:800px){
+ .bistro-hero,.bistro-menu-grid,[data-theme=light] .detail .hero,[data-theme=sport] .detail .hero,[data-theme=light] .detail #wycena .panel{grid-template-columns:1fr}
+ .bistro-hero{padding-block:32px}.bistro-hero img{aspect-ratio:1.52}.bistro-side img{aspect-ratio:1.55}
+ [data-theme=sport] .detail .hero>.visual{grid-column:1;grid-row:1;min-height:225px}
+ [data-theme=sport] .detail .hero>.intro-copy{grid-column:1;grid-row:2}
+ [data-theme=light] .detail .hero .visual img{aspect-ratio:1.67}
+ [data-theme=light] .detail #pakiety .card{grid-template-columns:1fr auto}
+ [data-theme=light] .detail #pakiety .card p:not(.service-label){grid-row:3;grid-column:1/-1}
+ [data-theme=light] .detail #pakiety .card a{grid-column:1}
+ .hotel-stay form,[data-theme=sport] .detail #wycena .form{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .concept-grid,.room-grid{grid-template-columns:1fr}
+ .room-grid article:nth-child(2){margin-top:0}
+ .niche-brand{min-height:61px;gap:12px}.niche-brand>span{display:none}
+ .hotel-hero{min-height:405px}
+ .bistro .hero h1,.hotel-hero h1{font-size:clamp(2.9rem,12vw,4.5rem)}
+ [data-theme=sport] .detail #wycena .form,.hotel-stay form{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.niche *,.niche *::before,.niche *::after{animation:none!important;transition:none!important}}
+.portfolio-mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line)}
+.portfolio .portfolio-mosaic img{height:clamp(205px,31vw,420px);object-position:center}
+.portfolio .portfolio-mosaic img:first-child{object-position:68% center}
+
+/* Art direction: a neutral ink base and one accent sampled from each concept. */
+@font-face{font-family:Forma Grotesk;src:url(studio-display.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Forma Bistro;src:url(bistro-display.woff) format("woff");font-weight:400;font-display:swap}
+body.portfolio{--bg:#181817;--card:#222220;--ink:#f2eee7;--sub:#c0bbb2;--line:#494641;--accent:#ccb898;--accent-ink:#26221b;--accent-hover:#ddc8a9}
+:root[data-theme=studio] .detail{--bg:#171715;--card:#242421;--ink:#f4f1e9;--sub:#c4c0b5;--line:#494740;--accent:#d2c19e;--accent-ink:#292317;--accent-hover:#e3d3b3}
+:root[data-theme=light] .detail{--bg:#f7f3ed;--card:#ece5db;--ink:#2a2520;--sub:#5f554a;--line:#b6a897;--accent:#724537;--accent-ink:#fff5ee;--accent-hover:#5c3428}
+:root[data-theme=sport] .detail{--bg:#16181b;--card:#24272c;--ink:#f2f0ec;--sub:#c1c2c3;--line:#51545a;--accent:#e89468;--accent-ink:#24170f;--accent-hover:#f2a981}
+body.bistro{--bg:#f5eee4;--card:#ebe1d3;--ink:#30231f;--sub:#66534b;--line:#b8a595;--accent:#7b382c;--accent-ink:#fff5eb;--accent-hover:#662b23}
+body.hotel{--bg:#f2f0e9;--card:#e5e8df;--ink:#23352b;--sub:#4c5f54;--line:#acb5a8;--accent:#3f5b48;--accent-ink:#f7faf1;--accent-hover:#334c3c}
+.portfolio .button:not(.quiet):hover,.detail .button:not(.quiet):hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.portfolio :is(h1,h2,.logo),[data-theme=studio] .detail :is(h1,h2,.logo){font-family:Forma Grotesk,system-ui,sans-serif;font-weight:700}
+.portfolio h1,.detail h1{font-size:clamp(2.85rem,6.1vw,6.1rem);letter-spacing:-.047em;line-height:1.04}
+.portfolio h2,.detail h2{letter-spacing:-.038em;line-height:1.08}
+.portfolio h1 span,.detail h1 span{color:inherit}
+.portfolio :is(.logo,.label),.detail .label{letter-spacing:.065em}
+.portfolio .logo,.detail .logo{letter-spacing:-.04em}
+.portfolio .visual{background:var(--card);border-color:var(--line)}
+.portfolio .visual figcaption{color:var(--sub)}
+[data-theme=studio] .detail .hero .quiet{border-color:#807664;background:#171715cb}
+[data-theme=studio] .detail .hero .visual:after{background:linear-gradient(90deg,#171715 0%,#171715e8 21%,#171715a0 39%,transparent 73%),linear-gradient(0deg,#171715ba 0%,transparent 32%)}
+[data-theme=light] .detail .hero h1{font-size:clamp(2.8rem,5.25vw,5.15rem);line-height:1.03;letter-spacing:-.04em}
+[data-theme=sport] .detail .hero h1{font-size:clamp(2.85rem,7.05vw,6.9rem);line-height:.91;letter-spacing:-.016em}
+[data-theme=sport] .detail .hero>.intro-copy{background:#24272c}
+[data-theme=sport] .detail .hero .quiet{background:#24272c;border-color:#706861}
+[data-theme=sport] .detail .detail-rail{background:#2b2928;border-color:#624b3e}
+[data-theme=sport] .detail .detail-rail span{color:#ecd1bf}
+[data-theme=sport] .detail .detail-rail span:first-child{color:var(--accent)}
+.theme-options [data-theme-option=studio] i{background:#ccb898}
+.theme-options [data-theme-option=light] i{background:#d2bca9}
+.theme-options [data-theme-option=sport] i{background:#e89468}
+.bistro :is(h1,h2,.brand-word){font-family:Forma Bistro,Georgia,serif;font-weight:400}
+.bistro h1{font-size:clamp(3.05rem,6.65vw,6.35rem);letter-spacing:-.05em;line-height:.98}
+.bistro h2{font-size:clamp(2.3rem,4.4vw,4.15rem);letter-spacing:-.035em}
+.bistro h1 span{color:inherit}
+.hotel :is(h1,h2){letter-spacing:-.033em}
+.hotel h1{font-size:clamp(3.15rem,6.75vw,6.55rem)}
+.hotel h2{font-size:clamp(2.3rem,4.8vw,4.35rem)}
+.hotel-intro h1 span{color:inherit}
+.hotel-intro .label{color:#e4e6d9}
+.portfolio .label,.detail .section .label,.niche .label{font-weight:680;letter-spacing:.09em}
+@media(max-width:800px){[data-theme=studio] .detail .hero .visual:after{background:linear-gradient(0deg,#171715 14%,#171715f7 32%,#17171573 57%,transparent 76%)}}
+@media(max-width:560px){
+  .portfolio h1,.detail h1,.bistro h1,.hotel h1{font-size:clamp(2.65rem,11.8vw,4.25rem)}
+}
+
+/* Same switcher as Detailing, with distinct compositions for each trade. */
+.niche-switch .theme-options i{background:var(--swatch);border-color:var(--line)}
+.niche-switch .theme-row{min-height:64px}
+.niche a.button:focus-visible,.niche button:focus-visible{outline-color:var(--accent)}
+.niche .button{overflow:hidden;position:relative;isolation:isolate}
+.niche .button::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(112deg,transparent 35%,#fff8 51%,transparent 65%)}
+@media (hover:hover) and (pointer:fine){.niche .button:hover::after{animation:studio-glint .7s ease-out}}
+.niche .button:focus-visible::after{animation:studio-glint .7s ease-out}
+/* Bistro: an evening restaurant and a contemporary lunch counter. */
+.bistro[data-concept-style=wieczor]{color-scheme:dark;--bg:#201918;--card:#2a211e;--ink:#f7ede1;--sub:#d0bbac;--line:#6b5144;--accent:#d9ab82;--accent-ink:#251a18;--accent-hover:#ebc39e}
+.bistro[data-concept-style=wieczor] .bistro-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);align-content:end;min-height:clamp(470px,57vw,670px);padding:clamp(28px,6vw,78px);width:min(1440px,100%);overflow:hidden}
+.bistro[data-concept-style=wieczor] .bistro-hero figure{position:absolute;inset:0;border-radius:0;z-index:-2}
+.bistro[data-concept-style=wieczor] .bistro-hero img{height:100%;object-position:center 55%;animation:hotel-lens 1.65s ease-out backwards}
+.bistro[data-concept-style=wieczor] .bistro-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1d1311f5 0%,#1d1311a6 44%,#1d131128 75%),linear-gradient(0deg,#1d1311c2,transparent 59%)}
+.bistro[data-concept-style=wieczor] :is(h1,h2,.brand-word){font-family:Forma Editorial,Georgia,serif}
+.bistro[data-concept-style=wieczor] .bistro-intro :is(h1,.label,.lead){animation:hotel-type 1.3s .11s ease-out backwards}
+.bistro[data-concept-style=wieczor] .bistro-intro h1{color:#fff8ee}
+.bistro[data-concept-style=wieczor] .bistro-intro .lead{color:#f7e9dc}
+.bistro[data-concept-style=wieczor] .bistro-menu-grid{grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr)}
+.bistro[data-concept-style=wieczor] .bistro-side{border-top:0;padding:0;order:-1}
+.bistro[data-concept-style=wieczor] .bistro-side.in-frame img{animation:hotel-lens 1.45s ease-out backwards}
+.bistro[data-concept-style=lunch]{--bg:#f4f3ec;--card:#e5e9df;--ink:#232920;--sub:#4c5a50;--line:#a9b5a7;--accent:#3f5e4b;--accent-ink:#fcfcf5;--accent-hover:#304c3b}
+.bistro[data-concept-style=lunch] :is(h1,h2,.brand-word){font-family:Forma Grotesk,system-ui,sans-serif;font-weight:700;letter-spacing:-.047em}
+.bistro[data-concept-style=lunch] .bistro-hero{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:0;align-items:stretch;padding-block:28px 42px}
+.bistro[data-concept-style=lunch] .bistro-intro{order:2;display:grid;align-content:center;justify-items:start;padding:clamp(22px,5vw,65px);background:#dce4d9}
+.bistro[data-concept-style=lunch] .bistro-intro h1{font-size:clamp(2.55rem,5.25vw,5.15rem)}
+.bistro[data-concept-style=lunch] .bistro-hero figure{border-radius:0;order:1}
+.bistro[data-concept-style=lunch] .bistro-hero img{height:100%;min-height:350px;animation:lunch-cut 1.2s cubic-bezier(.15,.7,.21,1) backwards}
+.bistro[data-concept-style=lunch] .bistro-intro :is(h1,.label,.lead){animation:lunch-type .95s .1s ease-out backwards}
+.bistro[data-concept-style=lunch] .bistro-menu-grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}
+.bistro[data-concept-style=lunch] .bistro-side{border-top:0;padding-top:0}
+.bistro[data-concept-style=lunch] .bistro-side img{aspect-ratio:1.04}
+.bistro[data-concept-style=lunch] .bistro-side.in-frame img{animation:lunch-cut 1.15s ease-out backwards}
+/* Hotel: airy editorial layout and an after-dark composition. */
+.hotel[data-concept-style=butik]{--bg:#f7f1e7;--card:#eee4d8;--ink:#342b25;--sub:#675b51;--line:#b8a797;--accent:#765039;--accent-ink:#fff7ef;--accent-hover:#61402c}
+.hotel[data-concept-style=butik] :is(h1,h2,.brand-word){font-family:Forma Bistro,Georgia,serif}
+.hotel[data-concept-style=butik] .hotel-hero{width:min(1120px,calc(100% - 44px));margin:34px auto 55px;min-height:0;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);align-items:stretch;background:var(--card)}
+.hotel[data-concept-style=butik] .hotel-hero>img{position:relative;inset:auto;min-height:380px;aspect-ratio:1.12;object-position:55% center;z-index:0;animation:menu-photo 1.55s cubic-bezier(.17,.72,.24,1) backwards}
+.hotel[data-concept-style=butik] .hotel-hero::after{display:none}
+.hotel[data-concept-style=butik] .hotel-intro{width:auto;margin:0;padding:clamp(22px,5vw,65px);align-self:center;color:var(--ink)}
+.hotel[data-concept-style=butik] .hotel-intro .label{color:var(--accent)}
+.hotel[data-concept-style=butik] .hotel-intro h1{font-size:clamp(2.7rem,5.25vw,5.2rem);animation:menu-ink 1.15s .15s ease-out backwards}
+.hotel[data-concept-style=butik] .room-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hotel[data-concept-style=butik] .room-grid article:nth-child(2){margin-top:0}
+.hotel[data-concept-style=butik] .room-grid .in-frame{animation:menu-ink 1.2s ease-out backwards}
+.hotel[data-concept-style=noc]{color-scheme:dark;--bg:#171e27;--card:#222d3b;--ink:#f2eee8;--sub:#c0c7d0;--line:#526074;--accent:#c0cbda;--accent-ink:#161e29;--accent-hover:#d5dce7}
+.hotel[data-concept-style=noc] :is(h1,h2,.brand-word){font-family:Forma Grotesk,system-ui,sans-serif;font-weight:700;letter-spacing:-.038em}
+.hotel[data-concept-style=noc] .hotel-hero{width:min(1200px,calc(100% - 44px));margin:26px auto 45px;min-height:clamp(395px,49vw,585px);text-align:center;align-items:center;border:1px solid var(--line);border-radius:1rem}
+.hotel[data-concept-style=noc] .hotel-hero>img{filter:saturate(.55) brightness(.77);animation:night-lens 1.6s ease-out backwards}
+.hotel[data-concept-style=noc] .hotel-hero::after{background:radial-gradient(ellipse at center,#101a2ab8 4%,#111b29a6 37%,#11203338 82%)}
+.hotel[data-concept-style=noc] .hotel-intro h1{font-size:clamp(2.8rem,6.1vw,6.4rem);animation:night-type 1.4s .12s ease-out backwards}
+.hotel[data-concept-style=noc] .hotel-intro .label{color:#d9e3ec}
+.hotel[data-concept-style=noc] .room-grid{grid-template-columns:1fr}
+.hotel[data-concept-style=noc] .room-grid article{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.hotel[data-concept-style=noc] .room-grid article:nth-child(2)>img{order:1}
+.hotel[data-concept-style=noc] .room-grid .in-frame{animation:night-type 1.3s ease-out backwards}
+.hotel[data-concept-style=noc] .room-grid a{color:var(--accent)}
+@keyframes lunch-cut{from{clip-path:inset(0 0 0 80%);opacity:.2;transform:translateX(16px)}to{clip-path:inset(0);opacity:1;transform:none}}
+@keyframes lunch-type{from{opacity:0;transform:translateX(17px)}to{opacity:1;transform:none}}
+@keyframes night-lens{from{opacity:.23;transform:scale(1.09)}to{opacity:1;transform:none}}
+@keyframes night-type{from{opacity:.13;transform:scale(.965) translateY(11px)}to{opacity:1;transform:none}}
+@media(max-width:780px){
+ .bistro[data-concept-style=wieczor] .bistro-menu-grid,.bistro[data-concept-style=lunch] :is(.bistro-hero,.bistro-menu-grid),.hotel[data-concept-style=butik] .hotel-hero{grid-template-columns:minmax(0,1fr)}
+ .bistro[data-concept-style=lunch] .bistro-hero img{min-height:0;aspect-ratio:1.65}
+ .bistro[data-concept-style=wieczor] .bistro-side{order:0}
+ .bistro[data-concept-style=wieczor] .bistro-hero::after{background:linear-gradient(0deg,#1d1311ef 0%,#1d1311b0 39%,#1d131116 86%)}
+ .hotel[data-concept-style=butik] .hotel-hero>img{min-height:0;aspect-ratio:1.55}
+}
+@media(max-width:560px){
+ .niche-switch .theme-options button{font-size:.875rem;gap:4px;padding-inline:3px}
+ .bistro[data-concept-style=lunch] .bistro-intro h1{font-size:clamp(2.4rem,11vw,3.8rem)}
+ .hotel[data-concept-style=butik] .room-grid,.hotel[data-concept-style=noc] .room-grid article{grid-template-columns:1fr}
+ .hotel[data-concept-style=noc] .room-grid article:nth-child(2)>img{order:0}
+ .hotel[data-concept-style=butik] .hotel-hero,.hotel[data-concept-style=noc] .hotel-hero{width:calc(100% - 32px)}
+}
+
+/* The demo section tabs are the main navigation, not tertiary text links. */
+.demo-strip{background:var(--card);border-block:1px solid var(--line);display:block}
+.demo-strip>.wrap{width:100%;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:stretch}
+.demo-strip>.wrap>a{min-height:clamp(54px,5vw,68px);display:grid;place-items:center;min-width:0;padding:8px 4px;color:var(--ink);font-size:clamp(1rem,1.4vw,1.18rem);line-height:1.15;font-weight:690;text-align:center;border:0;border-bottom:3px solid transparent;text-decoration:none}
+.demo-strip>.wrap>a+a{border-left:1px solid var(--line)}
+.demo-strip>.wrap>a:hover:not([aria-current]){background:var(--bg);border-bottom-color:var(--accent)}
+.demo-strip>.wrap>a[aria-current=page]{background:var(--accent);color:var(--accent-ink);border-bottom-color:currentColor;font-weight:770}
+.demo-strip>.wrap>a:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
+.niche-brand a:not(.brand-word){font-size:.875rem}
+.niche-brand .brand-portfolio{margin-left:auto;text-underline-offset:4px}
+.niche-brand .brand-portfolio:hover{text-decoration:underline}
+
+/* A separate, wider control row keeps the design variants below the section tabs. */
+.detail .theme-row,.niche .theme-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,1.32fr) auto;gap:12px 18px}
+.niche .theme-row{grid-template-columns:minmax(0,1fr) minmax(270px,1.35fr)}
+.detail .theme-options,.niche .theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0}
+.detail .theme-options button,.niche .theme-options button{justify-content:center;min-width:0;padding-inline:5px}
+.detail .theme-options button[aria-pressed=true],.niche .theme-options button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.detail .theme-options button[aria-pressed=true] i,.niche .theme-options button[aria-pressed=true] i{border-color:currentColor}
+@media(max-width:850px){
+ .detail .theme-row,.niche .theme-row{grid-template-columns:minmax(0,1fr) minmax(230px,1.15fr)}
+ .detail .theme-row #motion-toggle{grid-column:1/-1;justify-self:start}
+}
+@media(max-width:540px){
+ .detail .theme-row,.niche .theme-row{grid-template-columns:minmax(0,1fr);gap:8px;align-items:center}
+ .niche-brand{flex-wrap:wrap;font-size:.875rem}
+ .niche-brand .brand-word{flex-basis:100%}
+ .niche-brand .brand-portfolio{margin-left:auto}
+}
+
