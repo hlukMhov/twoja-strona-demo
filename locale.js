@@ -158,6 +158,7 @@
   "Linia Detail is a fictional brand · Forma Studio demo": "Linia Detail to marka fikcyjna · demo Forma Studio",
   "Back to the portfolio": "Powrót do portfolio",
   "Twoja strona | Demo websites": "Twoja strona | Projekty demonstracyjne",
+  "Real Estate": "Nieruchomości",
   "Site language": "Język strony",
   "Lunch": "Lunch dzienny",
   "SUV / van": "SUV / samochód dostawczy"
@@ -214,6 +215,7 @@
       button.setAttribute('aria-label', label);
       button.title = label;
     }
+    for (const link of document.querySelectorAll('[data-property-demo]')) link.setAttribute('href', language === 'pl' ? 'nieruchomosci.html?portfolio=1' : 'real-estate.html');
     document.dispatchEvent(new Event('demo:language'));
   }
   for (const button of controls) button.addEventListener('click', () => setLanguage(button.dataset.demoLanguage, true));
@@ -221,4 +223,5 @@
   setLanguage(hasExplicit ? explicit : saved, hasExplicit);
   if (wrapper) { wrapper.hidden = false; wrapper.closest('.demo-language').hidden = false; }
 })();
+
 

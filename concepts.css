@@ -243,7 +243,7 @@ body.hotel{--bg:#f2f0e9;--card:#e5e8df;--ink:#23352b;--sub:#4c5f54;--line:#acb5a
 
 /* The demo section tabs are the main navigation, not tertiary text links. */
 .demo-strip{background:var(--card);border-block:1px solid var(--line);display:block}
-.demo-strip>.wrap{width:100%;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:stretch}
+.demo-strip>.wrap{width:100%;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch}
 .demo-strip>.wrap>a{min-height:clamp(54px,5vw,68px);display:grid;place-items:center;min-width:0;padding:8px 4px;color:var(--ink);font-size:clamp(1rem,1.4vw,1.18rem);line-height:1.15;font-weight:690;text-align:center;border:0;border-bottom:3px solid transparent;text-decoration:none}
 .demo-strip>.wrap>a+a{border-left:1px solid var(--line)}
 .demo-strip>.wrap>a:hover:not([aria-current]){background:var(--bg);border-bottom-color:var(--accent)}
@@ -280,3 +280,6 @@ body.hotel{--bg:#f2f0e9;--card:#e5e8df;--ink:#23352b;--sub:#4c5f54;--line:#acb5a
 .language-switch button{min-width:44px;min-height:44px;border:1px solid transparent;border-radius:4px;background:transparent;color:inherit;font-weight:650;font-size:.85rem;cursor:pointer}
 .language-switch button[aria-pressed=true]{border-color:var(--line);background:var(--accent);color:var(--accent-ink)}
 .language-switch button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+
+@media (max-width:480px){.demo-strip>.wrap>a{min-height:50px;font-size:clamp(.72rem,2.85vw,.9rem);padding:6px 3px;overflow-wrap:anywhere}}
+
