@@ -3,6 +3,10 @@
    and accessibility attributes are localized; IDs, selectors and URLs stay stable. */
 (() => {
   const polish = new Map(Object.entries({
+  "Four interactive website concepts: car detailing, a bistro, a boutique hotel, and a real estate development.": "Cztery interaktywne koncepcje stron: detailing, bistro, hotel butikowy i inwestycja mieszkaniowa.",
+  "Four interactive demos, from local businesses to an apartment development.": "Cztery interaktywne projekty, od lokalnych firm po inwestycję mieszkaniową.",
+  "Real Estate Showcase": "Prezentacja nieruchomości",
+  "Real estate · interactive apartment listings and floor plans": "Nieruchomości · interaktywny katalog mieszkań i rzuty",
   "Three interactive website concepts: car detailing, a bistro, and a boutique hotel.": "Trzy interaktywne koncepcje stron internetowych: detailing, bistro i hotel.",
   "Projects": "Projekty",
   "Websites in action.": "Strony w praktyce.",
@@ -217,3 +221,4 @@
   setLanguage(hasExplicit ? explicit : saved, hasExplicit);
   if (wrapper) { wrapper.hidden = false; wrapper.closest('.demo-language').hidden = false; }
 })();
+
