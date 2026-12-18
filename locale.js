@@ -154,14 +154,16 @@
   "Linia Detail is a fictional brand · Forma Studio demo": "Linia Detail to marka fikcyjna · demo Forma Studio",
   "Back to the portfolio": "Powrót do portfolio",
   "Twoja strona | Demo websites": "Twoja strona | Projekty demonstracyjne",
-  "Site language": "Język strony"
+  "Site language": "Język strony",
+  "Lunch": "Lunch dzienny",
+  "SUV / van": "SUV / samochód dostawczy"
 }));
   const controls = [...document.querySelectorAll('[data-demo-language]')];
   const wrapper = document.querySelector('[data-i18n-lang]');
   const source = [];
   const textNodes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node = textNodes.nextNode(); node; node = textNodes.nextNode()) {
-    if (node.parentElement?.closest('script,style,[lang]')) continue;
+    if (node.parentElement?.closest('script,style,[data-demo-language]')) continue;
     const value = node.nodeValue;
     const translated = polish.get(value.trim());
     if (translated) source.push([next => { node.nodeValue = next; }, value, value.replace(value.trim(), translated)]);
@@ -201,7 +203,13 @@
     document.documentElement.lang = language;
     document.title = api.title();
     for (const [write, en, pl] of source) write(language === 'pl' ? pl : en);
-    for (const button of controls) button.setAttribute('aria-pressed', String(button.dataset.demoLanguage === language));
+    for (const button of controls) {
+      const isEnglish = button.dataset.demoLanguage === 'en';
+      const label = isEnglish ? api.t('English', 'Angielski') : api.t('Polish', 'Polski');
+      button.setAttribute('aria-pressed', String(button.dataset.demoLanguage === language));
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    }
     document.dispatchEvent(new Event('demo:language'));
   }
   for (const button of controls) button.addEventListener('click', () => setLanguage(button.dataset.demoLanguage, true));
