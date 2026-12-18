@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta charset="utf-8"><meta name="demo-revision" content="cinema-menu-3"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="demo-revision" content="cinema-motion-4"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nazwa Twojej firmy • Demo nieruchomości</title><meta name="description" content="Interaktywny prototyp katalogu mieszkań. Przykładowe dane, filtry i karty lokali.">
 <style>
 :root{--ink:#172923;--green:#25392e;--forest:#183528;--paper:#f6f5ee;--sage:#e6e9db;--line:#d6dbcd;--lime:#d8e995;--muted:#4b5c53;--white:#fffef9;--serif:Georgia,'Times New Roman',serif;color-scheme:light}
@@ -34,6 +34,28 @@ html{scroll-padding-top:82px}a:focus-visible,button:focus-visible,select:focus-v
 .menu-open .top nav>a.circle{visibility:hidden}
 .navmenu>div>a{display:block}
 @media(max-height:630px){.navmenu>div{gap:1.55rem;padding-top:105px}}
+
+@media (prefers-reduced-motion:no-preference){
+ .scrollcue{animation:invite-scroll 2.4s 1.65s 3 ease-in-out}
+ @keyframes invite-scroll{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+ .navmenu[open]>div>a{animation:nav-link-in .66s cubic-bezier(.16,.76,.25,1) both;animation-delay:calc(105ms + var(--step,0) * 75ms)}
+ @keyframes nav-link-in{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+ .motion-copy{opacity:0;transform:translateY(24px);transition:opacity .85s ease,transform .85s cubic-bezier(.14,.55,.19,1);transition-delay:var(--enter-delay,0ms)}
+ .motion-copy.in-view,.motion-copy:focus-within{opacity:1;transform:none}
+ .reveal.photo-reveal{clip-path:inset(5% 0 5% 0);transform:translateY(26px) scale(.99);transition:opacity 1.12s ease,transform 1.12s cubic-bezier(.14,.55,.19,1),clip-path 1.16s cubic-bezier(.14,.55,.19,1)}
+ .reveal.photo-reveal.in-view,.reveal.photo-reveal:focus-within{clip-path:inset(0);opacity:1;transform:none}
+ .photo img{transition:clip-path .5s ease,filter .5s ease;clip-path:inset(0)}
+ .photo:hover img,.photo:focus-visible img{clip-path:inset(2%);filter:brightness(.93)}
+ .btn,.circle,.floor-key,.small{transition:transform .28s cubic-bezier(.2,.8,.2,1),background-color .27s,color .27s}
+ .intro .btn:hover,.btn:hover,.circle:hover{transform:translateY(-2px)}
+ .btn:active,.circle:active,.floor-key:active,.small:active{transform:scale(.97)}
+ .catalog>.cards,.catalog>.table-wrap,.catalog>.empty{animation:catalog-in .38s cubic-bezier(.18,.7,.22,1) both}
+ @keyframes catalog-in{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+ dialog[open]{animation:dialog-in .42s cubic-bezier(.18,.74,.27,1) both}
+ dialog[open]::backdrop{animation:veil-in .35s ease both}
+ @keyframes dialog-in{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+ @keyframes veil-in{from{opacity:0}to{opacity:1}}
+}
 </style>
 </head>
 <body>
@@ -123,9 +145,15 @@ q('prevPhoto').addEventListener('click',()=>showPhoto(activePhoto-1));q('nextPho
 galleryDialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showPhoto(activePhoto+(e.key==='ArrowRight'?1:-1));}});
 document.querySelectorAll('.navmenu a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
 const topBar=q('start');function updateTop(){topBar.classList.toggle('scrolled',scrollY>45)}addEventListener('scroll',updateTop,{passive:true});updateTop();
-if(!pref.matches&&'IntersectionObserver' in window){const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');reveal.unobserve(e.target);}}),{threshold:.12});document.querySelectorAll('.editorial figure,.split-story>img,.photo-grid').forEach(el=>{el.classList.add('reveal');reveal.observe(el);});}
+document.querySelectorAll('.navmenu>div>a').forEach((el,i)=>el.style.setProperty('--step',i));
+if(!pref.matches&&'IntersectionObserver' in window){
+  const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');reveal.unobserve(e.target);}}),{threshold:.13});
+  document.querySelectorAll('.editorial figure,.split-story>img,.photo-grid').forEach(el=>{el.classList.add('reveal','photo-reveal');reveal.observe(el);});
+  document.querySelectorAll('.intro .monogram,.intro>.eyebrow,.intro h1,.intro-sub,.intro .btn,.intro .stat-grid,.editorial h2,.editorial .story-lead,.section-head,.building-copy,.closing .eyebrow,.closing h2,.closing p').forEach((el,i)=>{el.classList.add('motion-copy');el.style.setProperty('--enter-delay',((i%3)*115)+'ms');reveal.observe(el);});
+}
 render();
 </script>
 </body></html>
+
 
 
