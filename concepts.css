@@ -271,3 +271,12 @@ body.hotel{--bg:#f2f0e9;--card:#e5e8df;--ink:#23352b;--sub:#4c5f54;--line:#acb5a
  .niche-brand .brand-portfolio{margin-left:auto}
 }
 
+
+/* Shared English / Polish switch for the published demos. */
+.demo-language[hidden],.language-switch[hidden]{display:none}
+.demo-language{border-block-end:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.demo-language>.wrap{display:flex;justify-content:flex-end;align-items:center}
+.language-switch{display:inline-flex;align-items:center;gap:4px;padding-block:2px}
+.language-switch button{min-width:44px;min-height:44px;border:1px solid transparent;border-radius:4px;background:transparent;color:inherit;font-weight:650;font-size:.85rem;cursor:pointer}
+.language-switch button[aria-pressed=true]{border-color:var(--line);background:var(--accent);color:var(--accent-ink)}
+.language-switch button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}

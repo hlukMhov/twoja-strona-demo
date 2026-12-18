@@ -8,7 +8,8 @@ function applyMotion(){
   const reduced=prefers.matches||manualReduce;
   root.dataset.motion=reduced?'off':'on';
   toggle.setAttribute('aria-pressed',String(reduced));
-  toggle.textContent=prefers.matches?'Ruch ograniczony przez system':(manualReduce?'Włącz animacje':'Ogranicz animacje');
+  const t=window.demoLocale.t;
+  toggle.textContent=prefers.matches?t('Motion reduced by system','Ruch ograniczony przez system'):(manualReduce?t('Enable motion','Włącz animacje'):t('Reduce motion','Ogranicz animacje'));
   toggle.setAttribute('aria-label',toggle.textContent);
   toggle.disabled=prefers.matches;
 }
@@ -22,9 +23,9 @@ prefers.addEventListener?.('change',applyMotion);
 applyMotion();
 const themeCopy=document.querySelector('#theme-motion-copy');
 const themeDescriptions={
-  studio:'Studio: świetlne refleksy.',
-  light:'Jasny: miękkie przenikanie.',
-  sport:'Sport: szybkie odsłony.'
+  studio:['Studio: light reflections.','Studio: świetlne refleksy.'],
+  light:['Light: gentle fades.','Jasny: miękkie przenikanie.'],
+  sport:['Sport: quick reveals.','Sport: szybkie odsłony.']
 };
 const revealTargets=[...document.querySelectorAll(
   '.detail .hero,.detail .section h2,.detail .cards .card,.detail [data-photo],.detail .note,.detail #pytania details'
@@ -51,9 +52,10 @@ if('IntersectionObserver' in window){
   revealTargets.forEach(el=>{el.classList.add('motion-ready');observer.observe(el);});
 }
 function labelTheme(){
-  if(themeCopy)themeCopy.textContent=themeDescriptions[root.dataset.theme]||themeDescriptions.studio;
+  if(themeCopy)themeCopy.textContent=window.demoLocale.t(...(themeDescriptions[root.dataset.theme]||themeDescriptions.studio));
 }
 labelTheme();
+document.addEventListener('demo:language',()=>{applyMotion();labelTheme();});
 new MutationObserver(labelTheme).observe(root,{attributes:true,attributeFilter:['data-theme']});
 // Keep the glint alive after a finger leaves the screen, without delaying the action.
 document.addEventListener('pointerdown', event=>{
